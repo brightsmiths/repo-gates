@@ -2,3 +2,4 @@
 # to a full commit SHA. `repo-gates allowed-actions` enforces both.
 actions/checkout
 actions/setup-python
+anthropics/claude-code-action
