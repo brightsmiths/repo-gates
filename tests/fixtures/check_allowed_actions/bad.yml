@@ -1,0 +1,12 @@
+name: bad
+on: push
+jobs:
+  reusable:
+    uses: org/reusable/.github/workflows/build.yml@v1
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: evil/action@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      - uses: docker://alpine:3.20
+      - uses: actions/cache

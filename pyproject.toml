@@ -1,0 +1,29 @@
+[build-system]
+# Pinned: this code runs when a repository installs the gates.
+requires = ["flit_core==4.2.0"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "repo-gates"
+version = "0.1.0"
+description = "CI gates shared by Brightsmiths repositories"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+classifiers = ["Private :: Do Not Upload"]
+# Standard library only. A dependency would run in the CI of every repository.
+dependencies = []
+
+[project.scripts]
+repo-gates = "repo_gates.cli:main"
+
+[tool.flit.module]
+name = "repo_gates"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+# Likely bugs only. Style rules would rewrite the gates without making them safer.
+select = ["B", "E4", "E7", "E9", "F"]

@@ -1,0 +1,8 @@
+{
+  "results": [
+    {
+      "source": {"path": "/work/Cargo.lock", "type": "lockfile"},
+      "packages": []
+    }
+  ]
+}

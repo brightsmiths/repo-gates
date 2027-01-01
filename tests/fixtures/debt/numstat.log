@@ -1,0 +1,14 @@
+@@commit aaa
+
+3	1	src/lib.rs
+2	0	README.md
+@@commit bbb
+
+10	4	src/lib.rs
+-	-	assets/logo.png
+1	1	src/{old => new}/mod.rs
+@@commit ccc
+
+1	1	src/lib.rs
+5	0	src/util.rs
+1	1	src/util.rs

@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "source": {"path": "/work/Cargo.lock", "type": "lockfile"},
+      "packages": [
+        {
+          "package": {"name": "rsa", "version": "0.9.6", "ecosystem": "crates.io"},
+          "vulnerabilities": [
+            {
+              "id": "RUSTSEC-2023-0071",
+              "aliases": ["CVE-2023-49092", "GHSA-c38w-74pg-36hr"],
+              "published": "2023-11-22T12:00:00Z",
+              "affected": [
+                {
+                  "package": {"name": "rsa", "ecosystem": "crates.io"},
+                  "ranges": [{"type": "SEMVER", "events": [{"introduced": "0.0.0-0"}]}],
+                  "database_specific": {"categories": ["crypto-failure"], "informational": null}
+                }
+              ]
+            }
+          ],
+          "groups": [{"ids": ["RUSTSEC-2023-0071"], "aliases": ["CVE-2023-49092", "GHSA-c38w-74pg-36hr", "RUSTSEC-2023-0071"], "max_severity": "5.9"}]
+        }
+      ]
+    }
+  ]
+}

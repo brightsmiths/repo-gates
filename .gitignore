@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Test data is always tracked, whatever its extension.
+!/tests/fixtures/**

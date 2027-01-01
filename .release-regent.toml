@@ -1,0 +1,18 @@
+[core]
+version_prefix = "v"
+
+[core.branches]
+main = "main"
+
+[versioning]
+strategy = "conventional"
+allow_override = true
+excluded_pr_authors = ["renovate[bot]"]
+
+[release_pr]
+title_template = "chore(release): ${version}"
+auto_detect_manifests = true
+
+[releases]
+draft = false
+generate_notes = false

@@ -1,0 +1,28 @@
+schemaVersion = 1
+
+# Every label named here is defined org-wide in brightsmiths/.reporoller (global/defaults.toml).
+
+[policies.pullRequests.prTitle]
+required = true
+label_if_missing = "pr-validation:invalid-title-format"
+
+[policies.pullRequests.workItem]
+required = true
+label_if_missing = "pr-validation:missing-work-item"
+
+[policies.pullRequests.prSize]
+enabled = true
+excluded_file_patterns = []
+
+[policies.pullRequests.wip]
+enforce_wip_blocking = true
+wip_label = "status:in-progress"
+
+# Release PRs and dependency updates carry no work item. Bot logins are matched
+# including the "[bot]" suffix.
+[policies.bypassRules.work_items]
+enabled = true
+users = ["renovate[bot]", "bs-release-regent[bot]"]
+
+[change_type_labels]
+enabled = true

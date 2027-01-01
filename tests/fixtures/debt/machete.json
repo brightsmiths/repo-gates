@@ -1,0 +1,1 @@
+{"crates":[{"package_name":"demo","manifest_path":"./Cargo.toml","unused":["serde"],"unused_build":["cc"],"ignored_used":[]}]}
