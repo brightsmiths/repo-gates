@@ -6,7 +6,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-import package_binary as pb
+from repo_gates import package_binary as pb
 
 
 def metadata(*packages: tuple[str, list[str]]) -> dict:
@@ -91,7 +91,3 @@ class PackTests(unittest.TestCase):
         (self.root / "LICENSE").unlink()
         with self.assertRaises(pb.ConfigError):
             pb.pack(self.binary, "x86_64-unknown-linux-musl", self.root / "tool", self.root, self.root / "dist")
-
-
-if __name__ == "__main__":
-    unittest.main()

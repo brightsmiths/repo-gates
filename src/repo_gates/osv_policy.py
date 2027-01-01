@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Dependency advisory gate for osv-scanner (v2) JSON results.
 
 Policy
@@ -531,7 +530,7 @@ def evaluate(results_path: Path, exceptions_path: Path, today: dt.date) -> tuple
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
+    parser = argparse.ArgumentParser(prog="repo-gates advisories", description=__doc__.split("\n", 1)[0])
     parser.add_argument("--results", required=True, type=Path, help="osv-scanner JSON output")
     parser.add_argument("--exceptions", required=True, type=Path, help="security-exceptions.toml")
     parser.add_argument("--summary", help="file to append the Markdown to (GITHUB_STEP_SUMMARY)")
@@ -559,7 +558,3 @@ def main(argv: list[str] | None = None) -> int:
     _write(args.summary, markdown, append=True)
     _write(args.report, markdown, append=False)
     return code
-
-
-if __name__ == "__main__":
-    sys.exit(main())

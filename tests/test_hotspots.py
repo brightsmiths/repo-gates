@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import hotspots
+from repo_gates import hotspots
 
 FIX = Path(__file__).parent / "fixtures" / "debt"
 
@@ -65,7 +65,3 @@ class HotspotsTests(unittest.TestCase):
         self.assertEqual(hotspots.main(["--top", "0", "--log", str(FIX / "numstat.log")]), 2)
         self.assertEqual(hotspots.main(["--bogus"]), 2)
         self.assertEqual(hotspots.main(["--log", str(FIX / "does-not-exist.log")]), 2)
-
-
-if __name__ == "__main__":
-    unittest.main()

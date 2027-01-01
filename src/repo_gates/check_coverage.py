@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Fail when line coverage in an lcov report is below the floor in `.config/quality.toml`.
 
 Why: the coverage floor lives in a maintainer-owned config file so CI and local runs enforce
@@ -6,7 +5,7 @@ the same number and an agent cannot lower it inside a workflow. The script sums 
 (lines found) and `LH:` (lines hit) totals across all records, prints the percentage, appends
 a row to `$GITHUB_STEP_SUMMARY` when set, and exits 1 below `min_line_coverage`.
 
-Usage: check_coverage.py [LCOV] [--config FILE]
+Usage: repo-gates coverage [LCOV] [--config FILE]
   LCOV defaults to lcov.info; --config defaults to .config/quality.toml.
 
 Exit codes: 0 pass, 1 below the floor, 2 usage or configuration error.
@@ -20,8 +19,8 @@ import sys
 import tomllib
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = REPO_ROOT / ".config" / "quality.toml"
+# Relative to the working directory, which is the repository root.
+DEFAULT_CONFIG = Path(".config/quality.toml")
 
 
 class ConfigError(Exception):
@@ -66,7 +65,7 @@ def write_summary(row: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(prog="repo-gates coverage", description=__doc__.splitlines()[0])
     parser.add_argument("lcov", nargs="?", type=Path, default=Path("lcov.info"))
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     args = parser.parse_args(argv)
@@ -97,7 +96,3 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

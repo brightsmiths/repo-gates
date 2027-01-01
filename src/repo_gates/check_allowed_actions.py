@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Fail when a workflow uses a GitHub Action that the org allowlist does not permit.
 
 Why: when an organisation restricts which Actions may run, GitHub ends a run that uses a
@@ -7,7 +6,7 @@ the failure is a readable annotation instead. It also enforces supply-chain pinn
 third-party action must be pinned to a full 40-hex commit SHA, and `docker://` references must
 be pinned to a `@sha256:` digest. Local actions (`./...`) are always allowed.
 
-Usage: check_allowed_actions.py [--allowlist FILE] [PATH ...]
+Usage: repo-gates allowed-actions [--allowlist FILE] [PATH ...]
   PATH is a workflow file or a directory (default: .github/workflows, scanning *.yml, *.yaml
   and *.yml.template). The allowlist defaults to .github/allowed-actions.txt (one glob per
   line, `#` comments).
@@ -25,9 +24,9 @@ import re
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_ALLOWLIST = REPO_ROOT / ".github" / "allowed-actions.txt"
-DEFAULT_WORKFLOWS = REPO_ROOT / ".github" / "workflows"
+# Relative to the working directory, which is the repository root.
+DEFAULT_ALLOWLIST = Path(".github/allowed-actions.txt")
+DEFAULT_WORKFLOWS = Path(".github/workflows")
 WORKFLOW_SUFFIXES = (".yml", ".yaml", ".yml.template", ".yaml.template")
 
 USES_RE = re.compile(r"^\s*(?:-\s+)?uses:\s*(?P<value>.*?)\s*$")
@@ -106,7 +105,7 @@ def collect_files(paths: list[Path]) -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(prog="repo-gates allowed-actions", description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="*", type=Path, help="workflow files or directories")
     parser.add_argument("--allowlist", type=Path, default=DEFAULT_ALLOWLIST)
     args = parser.parse_args(argv)
@@ -140,7 +139,3 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"::error file={file.as_posix()},line={number}::{problem}")
     print(f"checked {checked} action reference(s) in {len(files)} file(s); {failures} failure(s)")
     return 1 if failures else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

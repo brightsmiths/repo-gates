@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import report_debt_issues as rdi
+from repo_gates import report_debt_issues as rdi
 
 NOW = datetime(2026, 12, 6, tzinfo=timezone.utc)
 
@@ -206,7 +206,3 @@ class MainTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(rdi.main(["--findings", self.write(tmp, []), "--repo", "o/r",
                                        "--max-new", "-1"], gh=FakeGh()), 2)
-
-
-if __name__ == "__main__":
-    unittest.main()

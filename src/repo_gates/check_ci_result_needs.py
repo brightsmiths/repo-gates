@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Fail unless `ci-result.needs` lists every other job in the CI workflow.
 
 Why: `ci-result` is the single required status check. GitHub treats a skipped required check as
@@ -6,7 +5,7 @@ passing, so the gate job aggregates the results of everything else. A job that i
 workflow but not to `ci-result.needs` would never be enforced. This script stops that, and also
 catches `needs` entries that name a job which does not exist.
 
-Usage: check_ci_result_needs.py [WORKFLOW]
+Usage: repo-gates ci-result-needs [WORKFLOW]
   WORKFLOW defaults to .github/workflows/ci.yml, falling back to ci.yml.template.
 
 Exit codes: 0 pass, 1 policy failure, 2 usage or configuration error.
@@ -26,7 +25,8 @@ import sys
 from pathlib import Path
 
 GATE = "ci-result"
-WORKFLOWS = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+# Relative to the working directory, which is the repository root.
+WORKFLOWS = Path(".github/workflows")
 KEY_RE = re.compile(r"""^(?P<indent> *)(?P<key>[A-Za-z0-9_.\-]+|"[^"]+"|'[^']+')\s*:(?:\s|$)""")
 
 
@@ -46,7 +46,7 @@ def indent_of(line: str) -> int:
 def split_jobs(text: str) -> dict[str, tuple[int, list[tuple[int, str]]]]:
     """Return {job id: (line number of the key, [(line number, line), ...] body)}."""
     lines = text.splitlines()
-    start = next((i for i, l in enumerate(lines) if re.match(r"^jobs:\s*(#.*)?$", l)), None)
+    start = next((i for i, line in enumerate(lines) if re.match(r"^jobs:\s*(#.*)?$", line)), None)
     if start is None:
         raise ConfigError("no top-level `jobs:` key found")
     jobs: dict[str, tuple[int, list[tuple[int, str]]]] = {}
@@ -141,8 +141,11 @@ def check(text: str, label: str) -> list[tuple[int, str]]:
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    if len(args) > 1 or (args and args[0] in ("-h", "--help")):
+    if args and args[0] in ("-h", "--help"):
         print(__doc__)
+        return 0
+    if len(args) > 1:
+        print(__doc__, file=sys.stderr)
         return 2
     if args:
         path = Path(args[0])
@@ -163,7 +166,3 @@ def main(argv: list[str] | None = None) -> int:
     if not problems:
         print(f"{GATE}.needs covers every job in {path.name}")
     return 1 if problems else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

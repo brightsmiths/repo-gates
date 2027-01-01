@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import debt_findings as df
+from repo_gates import debt_findings as df
 
 FIX = Path(__file__).parent / "fixtures" / "debt"
 
@@ -126,7 +126,3 @@ class MainTests(unittest.TestCase):
 
     def test_missing_output_arg_is_usage_error(self):
         self.assertEqual(df.main([]), 2)
-
-
-if __name__ == "__main__":
-    unittest.main()

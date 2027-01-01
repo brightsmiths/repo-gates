@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """File GitHub issues for debt findings, deduplicated by fingerprint.
 
 Usage:
-    report_debt_issues.py --findings FILE --repo OWNER/REPO [--max-new 5] [--stale-days 28]
+    repo-gates debt-issues --findings FILE --repo OWNER/REPO [--max-new 5] [--stale-days 28]
                           [--label health:debt] [--gh gh] [--dry-run]
 
 Behaviour:
@@ -188,7 +187,7 @@ def run(
 
 
 def main(argv: list[str] | None = None, gh: Gh | None = None, now: datetime | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(prog="repo-gates debt-issues", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--findings", type=Path, required=True)
     parser.add_argument("--repo", required=True)
     parser.add_argument("--max-new", type=int, default=5)
@@ -224,7 +223,3 @@ def main(argv: list[str] | None = None, gh: Gh | None = None, now: datetime | No
         f"deferred {len(result['skipped'])} (over the --max-new cap)"
     )
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

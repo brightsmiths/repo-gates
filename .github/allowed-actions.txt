@@ -1,0 +1,4 @@
+# GitHub Actions this repository may use, one glob per line. Every reference must also be pinned
+# to a full commit SHA. `repo-gates allowed-actions` enforces both.
+actions/checkout
+actions/setup-python

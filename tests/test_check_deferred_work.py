@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import check_deferred_work as mod
+from repo_gates import check_deferred_work as mod
 
 FIX = Path(__file__).parent / "fixtures" / "check_deferred_work"
 W1 = "TO" + "DO"
@@ -41,11 +41,6 @@ class ParseTests(unittest.TestCase):
         entries = mod.parse_allowlist((FIX / "allowlist.yaml").read_text(encoding="utf-8"))
         self.assertEqual([(e.path, e.marker) for e in entries],
                          [("src/lib.rs", W1), ("src/other.rs", M2)])
-
-    def test_repo_allowlist_parses(self) -> None:
-        path = mod.REPO_ROOT / mod.ALLOWLIST_REL
-        if path.is_file():
-            mod.parse_allowlist(path.read_text(encoding="utf-8"))
 
     def test_missing_field(self) -> None:
         with self.assertRaises(mod.ConfigError):
@@ -163,10 +158,9 @@ class ScanTests(unittest.TestCase):
         code, _ = self.go(self.allow("entries: []\n"), "blob.bin")
         self.assertEqual(code, 0)
 
-    def test_fixtures_and_allowlist_skipped(self) -> None:
-        self.write(".github/scripts/tests/fixtures/x/f.txt", f"{W1}\n")
+    def test_allowlist_skipped(self) -> None:
         allow = self.allow("entries: []\n# " + W1 + " mentioned here\n")
-        code, out = self.go(allow, ".github/scripts/tests/fixtures/x/f.txt", ".todo-gate/allowlist.yaml")
+        code, out = self.go(allow, ".todo-gate/allowlist.yaml")
         self.assertEqual(code, 0, out)
 
     def test_framework_engine_skipped_but_not_its_siblings(self) -> None:
@@ -202,7 +196,3 @@ class SelfTests(unittest.TestCase):
     def test_script_contains_no_literal_markers(self) -> None:
         text = Path(mod.__file__).read_text(encoding="utf-8")
         self.assertEqual(mod.scan_file(Path(mod.__file__)), [], text[:0])
-
-
-if __name__ == "__main__":
-    unittest.main()

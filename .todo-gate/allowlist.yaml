@@ -1,0 +1,12 @@
+# Allowed deferred-work markers. Each entry needs an issue link and a reason.
+entries:
+  - path: tests/fixtures/check_deferred_work/allowlist.yaml
+    marker: TODO
+    count: 1
+    issue: https://github.com/brightsmiths/repo-gates/issues/1
+    reason: test data for the deferred-work gate itself
+  - path: tests/fixtures/check_deferred_work/allowlist.yaml
+    marker: unimplemented!
+    count: 1
+    issue: https://github.com/brightsmiths/repo-gates/issues/1
+    reason: test data for the deferred-work gate itself

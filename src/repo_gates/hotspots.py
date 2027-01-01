@@ -1,11 +1,10 @@
-#!/usr/bin/env python3
 """Churn hotspots: the files with the most commits in a time window.
 
 Aggregates `git log --numstat` output. Stdlib only.
 
 Usage:
-    hotspots.py [--repo DIR] [--since-days N] [--top N] [--output FILE]
-    hotspots.py --log FILE [--top N] [--output FILE]   (parse a saved log; used by tests)
+    repo-gates hotspots [--repo DIR] [--since-days N] [--top N] [--output FILE]
+    repo-gates hotspots --log FILE [--top N] [--output FILE]   (parse a saved log; used by tests)
 
 Output JSON: {"since_days": N, "hotspots": [{"path", "commits", "added", "deleted"}, ...]}
 sorted by commits, then lines changed, then path.
@@ -93,7 +92,7 @@ def git_log(repo: Path, since_days: int) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(prog="repo-gates hotspots", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--since-days", type=int, default=90)
     parser.add_argument("--top", type=int, default=10)
@@ -128,7 +127,3 @@ def main(argv: list[str] | None = None) -> int:
     else:
         sys.stdout.write(out)
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

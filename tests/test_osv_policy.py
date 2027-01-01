@@ -1,22 +1,15 @@
-"""Tests for osv_policy.py. Run from the repo root:
-
-    python -m unittest discover -s .github/scripts/tests -t .github/scripts -v
-"""
+"""Tests for osv_policy.py."""
 
 from __future__ import annotations
 
 import contextlib
-import datetime as dt
 import io
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
-import osv_policy  # noqa: E402
+from repo_gates import osv_policy
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "osv"
 
@@ -257,7 +250,7 @@ class VersionTests(unittest.TestCase):
     def test_prerelease_ordering(self) -> None:
         chain = ["1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-alpha.beta", "1.0.0-beta", "1.0.0-beta.2",
                  "1.0.0-beta.11", "1.0.0-rc.1", "1.0.0"]
-        for lower, higher in zip(chain, chain[1:]):
+        for lower, higher in zip(chain, chain[1:], strict=False):
             with self.subTest(lower=lower, higher=higher):
                 self.assertTrue(self.lt(lower, higher))
 
@@ -297,7 +290,3 @@ class VersionTests(unittest.TestCase):
         assert result is not None
         self.assertTrue(result.affected)
         self.assertEqual(result.fixed_in, [])
-
-
-if __name__ == "__main__":
-    unittest.main()

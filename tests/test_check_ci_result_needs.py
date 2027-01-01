@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import check_ci_result_needs as mod
+from repo_gates import check_ci_result_needs as mod
 
 FIX = Path(__file__).parent / "fixtures" / "check_ci_result_needs"
 
@@ -116,7 +116,3 @@ class CliTests(unittest.TestCase):
     def test_too_many_args(self) -> None:
         code, _ = run("a", "b")
         self.assertEqual(code, 2)
-
-
-if __name__ == "__main__":
-    unittest.main()

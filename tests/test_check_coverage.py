@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-import check_coverage as mod
+from repo_gates import check_coverage as mod
 
 FIX = Path(__file__).parent / "fixtures" / "check_coverage"
 LCOV = FIX / "lcov.info"  # 18 of 20 lines hit: 90.00 percent
@@ -92,7 +92,3 @@ class CoverageTests(unittest.TestCase):
         with mock.patch.dict(os.environ, env, clear=True):
             code, _ = run(str(LCOV), "--config", self.config("min_line_coverage = 90\n"))
         self.assertEqual(code, 0)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Normalise debt-scan tool output into one `findings.json`.
 
 Inputs (each optional; a missing or unparsable input is reported on stderr and skipped, because an
@@ -189,7 +188,7 @@ def collect(machete=None, clippy=None, jscpd=None, hotspots=None) -> list[dict[s
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(prog="repo-gates debt-findings", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for name in ("machete", "clippy", "jscpd", "hotspots"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--output", type=Path, required=True)
@@ -205,7 +204,3 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     print(f"{len(findings)} finding(s) written to {args.output}")
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

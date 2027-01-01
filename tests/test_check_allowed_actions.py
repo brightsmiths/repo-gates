@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import check_allowed_actions as mod
+from repo_gates import check_allowed_actions as mod
 
 FIX = Path(__file__).parent / "fixtures" / "check_allowed_actions"
 ALLOW = FIX / "allowed-actions.txt"
@@ -106,7 +106,3 @@ class CliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             code, _ = run("--allowlist", str(ALLOW), tmp)
             self.assertEqual(code, 2)
-
-
-if __name__ == "__main__":
-    unittest.main()

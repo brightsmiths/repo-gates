@@ -1,10 +1,9 @@
-#!/usr/bin/env python3
 """Build the release binary for one target and pack it into an archive.
 
 Why: ci.yml and release.yml must build the same thing in the same way. A platform that stops
 building then fails the pull request that broke it, not the release.
 
-Usage: package_binary.py --target TRIPLE [--out DIR]
+Usage: repo-gates package-binary --target TRIPLE [--out DIR]
   Builds with `cargo build --release --locked`, runs `<binary> --version` when this machine can
   execute the target, and writes DIR/<package>-<version>-<triple>.tar.gz (.zip for Windows)
   with the binary, README.md and LICENSE. DIR defaults to dist.
@@ -91,7 +90,7 @@ def pack(binary: Binary, target: str, executable: Path, root: Path, out: Path) -
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(prog="repo-gates package-binary", description=__doc__.splitlines()[0])
     parser.add_argument("--target", required=True, help="Rust target triple")
     parser.add_argument("--out", type=Path, default=Path("dist"))
     args = parser.parse_args(argv)
@@ -126,7 +125,3 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 1
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Fail when tracked files contain deferred-work markers that are not on the allowlist.
 
 Why: unfinished-work markers (the to-do and fix-me comment words, and the Rust macros that
@@ -21,10 +20,11 @@ Allowlist format (a minimal YAML subset, parsed by hand; no PyYAML):
 `count`, one entry covers any number of occurrences in that file. The word markers are matched
 case-sensitively, so a lowercase comment is not flagged; the macros match with any bracket style. `marker` is one of the four marker spellings.
 
-Usage: check_deferred_work.py [--root DIR] [--allowlist FILE] [--files FILE ...]
-  Files come from `git ls-files` in --root unless --files is given (tests). Binary files and
-  .github/scripts/tests/fixtures/ are skipped, as is the allowlist itself. tools/workflow/ is
-  skipped too: it is the agent framework's engine, which names the markers to search for them.
+Usage: repo-gates deferred-work [--root DIR] [--allowlist FILE] [--files FILE ...]
+  --root defaults to the working directory, which must be the repository root. Files come from
+  `git ls-files` in --root unless --files is given (tests). Binary files and the allowlist itself
+  are skipped. tools/workflow/ is skipped too: it is the agent framework's engine, which names the
+  markers to search for them.
 
 Exit codes: 0 pass, 1 policy failure, 2 usage or configuration error.
 """
@@ -38,9 +38,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 ALLOWLIST_REL = ".todo-gate/allowlist.yaml"
-FIXTURES_PREFIX = ".github/scripts/tests/fixtures/"
 ENGINE_PREFIX = "tools/workflow/"
 
 _WORD_A = "TO" + "DO"
@@ -154,8 +152,8 @@ def relative_to_root(path: Path, root: Path) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--root", type=Path, default=REPO_ROOT)
+    parser = argparse.ArgumentParser(prog="repo-gates deferred-work", description=__doc__.splitlines()[0])
+    parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--allowlist", type=Path, default=None)
     parser.add_argument("--files", nargs="+", default=None, help="scan these instead of git")
     args = parser.parse_args(argv)
@@ -178,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
     for name in files:
         path = Path(name) if Path(name).is_absolute() else root / name
         rel = relative_to_root(path, root)
-        if rel.startswith((FIXTURES_PREFIX, ENGINE_PREFIX)) or rel == allow_rel:
+        if rel.startswith(ENGINE_PREFIX) or rel == allow_rel:
             continue
         for number, marker in scan_file(path):
             key = (rel, marker)
@@ -205,7 +203,3 @@ def main(argv: list[str] | None = None) -> int:
             )
     print(f"scanned {len(files)} file(s); {failures} failure(s)")
     return 1 if failures else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
