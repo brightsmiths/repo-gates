@@ -1,0 +1,22 @@
+# gitleaks configuration: secret scanning for the generated repository.
+# Maintainer-owned: protected by CODEOWNERS. Changing it weakens secret detection, so review
+# every change.
+#
+# Format and keys: https://github.com/gitleaks/gitleaks (config/gitleaks.toml and README).
+
+# Require gitleaks v8.25.0 or later, which introduced the [[allowlists]] form used below.
+minVersion = "v8.25.0"
+
+title = "gitleaks config"
+
+# Extend the built-in ruleset rather than replacing it.
+[extend]
+useDefault = true
+
+# No global allowlist. To allow a finding, add a justified entry as a new block:
+#
+#   [[allowlists]]
+#   description = "Why this is not a secret (link to issue or ADR)"
+#   paths = ['''tests/fixtures/example\.txt''']   # or regexes = [...] / commits = [...]
+#
+# Prefer a narrow path or regex over a broad one. Every entry needs maintainer review.

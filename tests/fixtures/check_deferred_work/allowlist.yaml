@@ -1,0 +1,10 @@
+# Fixture allowlist (the markers named here are data, in a skipped fixtures path)
+entries:
+  - path: src/lib.rs
+    marker: TODO
+    issue: https://github.com/example/repo/issues/1
+    reason: "tracked upstream"
+  - path: src/other.rs
+    marker: unimplemented!(
+    issue: https://github.com/example/repo/issues/2
+    reason: stub until feature lands

@@ -1,0 +1,10 @@
+Analyzing dependencies of crates in this directory...
+cargo-machete found the following unused dependencies in this directory:
+demo -- ./Cargo.toml:
+	serde
+	cc (build-dependencies)
+
+[package.metadata.cargo-machete]
+ignored = ["prost"]
+
+Done!

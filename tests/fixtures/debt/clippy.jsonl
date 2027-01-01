@@ -1,0 +1,7 @@
+{"reason":"compiler-artifact","package_id":"demo 0.1.0","target":{"name":"demo"}}
+{"reason":"compiler-message","package_id":"demo 0.1.0","message":{"code":{"code":"clippy::use_self","explanation":null},"level":"warning","message":"unnecessary structure name repetition","spans":[{"file_name":"src/lib.rs","is_primary":true,"line_start":10,"line_end":10}]}}
+{"reason":"compiler-message","package_id":"demo 0.1.0","message":{"code":{"code":"clippy::use_self","explanation":null},"level":"warning","message":"unnecessary structure name repetition","spans":[{"file_name":"src/lib.rs","is_primary":true,"line_start":42,"line_end":42}]}}
+{"reason":"compiler-message","package_id":"demo 0.1.0","message":{"code":{"code":"unused_variables"},"level":"warning","message":"unused variable: `x`","spans":[{"file_name":"src/lib.rs","is_primary":true,"line_start":3,"line_end":3}]}}
+{"reason":"compiler-message","package_id":"demo 0.1.0","message":{"code":{"code":"clippy::missing_const_for_fn","explanation":null},"level":"warning","message":"this could be a `const fn`","spans":[{"file_name":"src/util.rs","is_primary":true,"line_start":7,"line_end":9}]}}
+not json at all
+{"reason":"build-finished","success":true}

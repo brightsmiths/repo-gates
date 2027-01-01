@@ -1,0 +1,17 @@
+name: ci
+on: push
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo scan
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo fmt
+  ci-result:
+    if: ${{ always() }}
+    needs: [scan]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

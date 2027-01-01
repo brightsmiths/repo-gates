@@ -1,0 +1,5 @@
+# Fixture allowlist
+actions/checkout
+actions/cache@*   # inline comment
+dtolnay/*
+org/reusable/.github/workflows/*

@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "source": {"path": "/work/Cargo.lock", "type": "lockfile"},
+      "packages": [
+        {
+          "package": {"name": "instant", "version": "0.1.13", "ecosystem": "crates.io"},
+          "vulnerabilities": [
+            {
+              "schema_version": "1.7.3",
+              "id": "RUSTSEC-2024-0384",
+              "summary": "`instant` is unmaintained",
+              "published": "2024-09-01T12:00:00Z",
+              "database_specific": {"license": "CC0-1.0"},
+              "affected": [
+                {
+                  "package": {"name": "instant", "ecosystem": "crates.io", "purl": "pkg:cargo/instant"},
+                  "ranges": [{"type": "SEMVER", "events": [{"introduced": "0.0.0-0"}]}],
+                  "ecosystem_specific": {"affected_functions": null, "affects": {"os": [], "arch": [], "functions": []}},
+                  "database_specific": {"categories": [], "cvss": null, "informational": "unmaintained"}
+                }
+              ]
+            }
+          ],
+          "groups": [{"ids": ["RUSTSEC-2024-0384"], "aliases": ["RUSTSEC-2024-0384"], "max_severity": ""}]
+        }
+      ]
+    }
+  ]
+}

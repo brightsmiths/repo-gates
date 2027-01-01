@@ -1,0 +1,17 @@
+// markdownlint rule configuration.
+// Maintainer-owned: protected by CODEOWNERS. Loosening a rule needs maintainer review.
+// Run with markdownlint-cli2. File ignores live in .markdownlint-cli2.jsonc.
+{
+  "default": true,
+  // Lines up to 100 characters. Code blocks and tables are exempt because they are often
+  // wider and cannot be wrapped without changing their meaning.
+  "MD013": {
+    "line_length": 100,
+    "code_blocks": false,
+    "tables": false
+  },
+  // Off: issue templates start with YAML front matter and CLAUDE.md is a single
+  // `@AGENTS.md` import line, so neither can start with a top-level heading.
+  "MD041": false
+  // MD033 (inline HTML) keeps its default. HTML comments are not elements, so they pass.
+}

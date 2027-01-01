@@ -1,0 +1,50 @@
+{
+  "results": [
+    {
+      "source": {"path": "/work/Cargo.lock", "type": "lockfile"},
+      "packages": [
+        {
+          "package": {"name": "regex", "version": "1.10.4", "ecosystem": "crates.io"},
+          "vulnerabilities": [
+            {
+              "schema_version": "1.7.3",
+              "id": "GHSA-m5pq-gvj9-9vr8",
+              "aliases": ["CVE-2022-24713"],
+              "summary": "Regexes with large repetitions on empty sub-expressions take a very long time to parse",
+              "published": "2022-03-08T21:09:49Z",
+              "database_specific": {"severity": "HIGH", "github_reviewed": true},
+              "affected": [
+                {
+                  "package": {"name": "regex", "ecosystem": "crates.io"},
+                  "ranges": [
+                    {"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "1.5.5"}]}
+                  ]
+                }
+              ]
+            },
+            {
+              "schema_version": "1.7.3",
+              "id": "RUSTSEC-2022-0013",
+              "aliases": ["CVE-2022-24713", "GHSA-m5pq-gvj9-9vr8"],
+              "summary": "Regexes with large repetitions on empty sub-expressions take a very long time to parse",
+              "published": "2022-03-08T12:00:00Z",
+              "database_specific": {"license": "CC0-1.0"},
+              "affected": [
+                {
+                  "package": {"name": "regex", "ecosystem": "crates.io", "purl": "pkg:cargo/regex"},
+                  "ranges": [
+                    {"type": "SEMVER", "events": [{"introduced": "0.0.0-0"}, {"fixed": "1.5.5"}]}
+                  ],
+                  "database_specific": {"categories": ["denial-of-service"], "cvss": null, "informational": null}
+                }
+              ]
+            }
+          ],
+          "groups": [
+            {"ids": ["GHSA-m5pq-gvj9-9vr8", "RUSTSEC-2022-0013"], "aliases": ["CVE-2022-24713", "GHSA-m5pq-gvj9-9vr8", "RUSTSEC-2022-0013"], "max_severity": "7.5"}
+          ]
+        }
+      ]
+    }
+  ]
+}
